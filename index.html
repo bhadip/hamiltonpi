@@ -20,8 +20,8 @@
         section { padding: 64px 0; }
         .bg-alt { background: var(--bg-alt); }
 
-        /* WHITE HEADER */
-        header { background: #ffffff; color: var(--primary); padding: 18px 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+        /* WHITE HEADER - with !important to override cache */
+        header { background: #ffffff !important; color: var(--primary); padding: 18px 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
         .header-inner { display: flex; justify-content: space-between; align-items: center; }
         .logo { display: flex; align-items: center; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px; color: var(--primary); }
         .logo .accent { color: var(--accent); }
@@ -60,8 +60,8 @@
         .form-container { background: white; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); padding: 24px; }
         .form-container iframe { width: 100% !important; max-width: 100%; border: none; }
 
-        /* PEACH FOOTER */
-        footer { background: var(--peach); color: var(--primary); padding: 48px 0; text-align: center; font-size: 0.9rem; }
+        /* PEACH FOOTER - with !important to override cache */
+        footer { background: var(--peach) !important; color: var(--primary); padding: 48px 0; text-align: center; font-size: 0.9rem; }
         footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
         footer a:hover { text-decoration: underline; }
         .footer-contact { margin-bottom: 24px; }
@@ -72,7 +72,7 @@
     <header>
         <div class="container header-inner">
             <div class="logo">
-                <img src="logos/hamilton.png" alt="Hamilton Prime" class="logo-img" onerror="this.style.display='none';document.getElementById('logo-text').style.display='inline';">
+                <img src="logos/hamilton.png?v=3" alt="Hamilton Prime" class="logo-img" onerror="this.style.display='none';document.getElementById('logo-text').style.display='flex';">
                 <span id="logo-text" style="display:none;">HAMILTON <span class="accent">PRIME</span></span>
             </div>
             <a href="#contact" class="header-cta">Request a Briefing</a>
@@ -130,16 +130,6 @@
                     <div class="client-badge"><img src="logos/pos-malaysia.png" alt="POS Malaysia" onerror="this.style.display='none';this.parentNode.textContent='POS Malaysia';"></div>
                     <div class="client-badge"><img src="logos/petrosea.png" alt="Petrosea" onerror="this.style.display='none';this.parentNode.textContent='Petrosea';"></div>
                     <div class="client-badge"><img src="logos/maxis.png" alt="Maxis" onerror="this.style.display='none';this.parentNode.textContent='Maxis';"></div>
-                    <div class="client-badge"><img src="logos/bhinneka-life.png" alt="Bhinneka Life" onerror="this.style.display='none';this.parentNode.textContent='Bhinneka Life';"></div>
-                    <div class="client-badge"><img src="logos/heksa.png" alt="Heksa" onerror="this.style.display='none';this.parentNode.textContent='Heksa';"></div>
-                    <div class="client-badge"><img src="logos/waskita-karya.png" alt="Waskita Karya" onerror="this.style.display='none';this.parentNode.textContent='Waskita Karya';"></div>
-                    <div class="client-badge"><img src="logos/celcomdigi.png" alt="CelcomDigi" onerror="this.style.display='none';this.parentNode.textContent='CelcomDigi';"></div>
-                    <div class="client-badge"><img src="logos/protelindo.png" alt="Protelindo" onerror="this.style.display='none';this.parentNode.textContent='Protelindo';"></div>
-                    <div class="client-badge"><img src="logos/trakindo-cat.png" alt="Trakindo CAT" onerror="this.style.display='none';this.parentNode.textContent='Trakindo CAT';"></div>
-                    <div class="client-badge"><img src="logos/sports-station.png" alt="Sports Station" onerror="this.style.display='none';this.parentNode.textContent='Sports Station';"></div>
-                    <div class="client-badge"><img src="logos/pupuk-indonesia.png" alt="Pupuk Indonesia" onerror="this.style.display='none';this.parentNode.textContent='Pupuk Indonesia';"></div>
-                    <div class="client-badge"><img src="logos/plastipak.png" alt="Plastipak" onerror="this.style.display='none';this.parentNode.textContent='Plastipak';"></div>
-                    <div class="client-badge"><img src="logos/kbl.png" alt="KBL" onerror="this.style.display='none';this.parentNode.textContent='KBL';"></div>
                     <!-- SET 2 (duplicate for seamless loop) -->
                     <div class="client-badge"><img src="logos/fore-coffee.png" alt="Fore Coffee" onerror="this.style.display='none';this.parentNode.textContent='Fore Coffee';"></div>
                     <div class="client-badge"><img src="logos/united-tractors.webp" alt="United Tractors" onerror="this.style.display='none';this.parentNode.textContent='United Tractors';"></div>
@@ -149,16 +139,6 @@
                     <div class="client-badge"><img src="logos/pos-malaysia.png" alt="POS Malaysia" onerror="this.style.display='none';this.parentNode.textContent='POS Malaysia';"></div>
                     <div class="client-badge"><img src="logos/petrosea.png" alt="Petrosea" onerror="this.style.display='none';this.parentNode.textContent='Petrosea';"></div>
                     <div class="client-badge"><img src="logos/maxis.png" alt="Maxis" onerror="this.style.display='none';this.parentNode.textContent='Maxis';"></div>
-                    <div class="client-badge"><img src="logos/bhinneka-life.png" alt="Bhinneka Life" onerror="this.style.display='none';this.parentNode.textContent='Bhinneka Life';"></div>
-                    <div class="client-badge"><img src="logos/heksa.png" alt="Heksa" onerror="this.style.display='none';this.parentNode.textContent='Heksa';"></div>
-                    <div class="client-badge"><img src="logos/waskita-karya.png" alt="Waskita Karya" onerror="this.style.display='none';this.parentNode.textContent='Waskita Karya';"></div>
-                    <div class="client-badge"><img src="logos/celcomdigi.png" alt="CelcomDigi" onerror="this.style.display='none';this.parentNode.textContent='CelcomDigi';"></div>
-                    <div class="client-badge"><img src="logos/protelindo.png" alt="Protelindo" onerror="this.style.display='none';this.parentNode.textContent='Protelindo';"></div>
-                    <div class="client-badge"><img src="logos/trakindo-cat.png" alt="Trakindo CAT" onerror="this.style.display='none';this.parentNode.textContent='Trakindo CAT';"></div>
-                    <div class="client-badge"><img src="logos/sports-station.png" alt="Sports Station" onerror="this.style.display='none';this.parentNode.textContent='Sports Station';"></div>
-                    <div class="client-badge"><img src="logos/pupuk-indonesia.png" alt="Pupuk Indonesia" onerror="this.style.display='none';this.parentNode.textContent='Pupuk Indonesia';"></div>
-                    <div class="client-badge"><img src="logos/plastipak.png" alt="Plastipak" onerror="this.style.display='none';this.parentNode.textContent='Plastipak';"></div>
-                    <div class="client-badge"><img src="logos/kbl.png" alt="KBL" onerror="this.style.display='none';this.parentNode.textContent='KBL';"></div>
                 </div>
             </div>
         </div>
