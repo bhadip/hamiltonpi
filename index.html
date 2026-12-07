@@ -4,74 +4,173 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hamilton Prime International | Predictive Accounting</title>
+    <link rel="icon" type="image/png" href="https://home.hamiltonpi.co.id/favicon.ico"> <!-- Replace with your actual favicon URL if different -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #0f172a; --accent: #2563eb; --text: #334155; --bg: #f8fafc; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); margin: 0; padding: 0; }
-        .container { max-width: 680px; margin: 0 auto; padding: 24px; }
-        .header { text-align: center; padding: 32px 0; border-bottom: 1px solid #e2e8f0; margin-bottom: 32px; }
-        .header h1 { color: var(--primary); margin: 0; font-size: 1.5rem; letter-spacing: -0.5px; }
-        .header p { color: #64748b; margin: 8px 0 0; font-size: 0.95rem; }
-        .section { margin-bottom: 32px; }
-        .section h2 { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; border-left: 4px solid var(--accent); padding-left: 12px; }
-        .highlight-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 20px; margin: 24px 0; }
-        .highlight-box h3 { margin-top: 0; color: var(--accent); font-size: 1rem; }
-        .clients { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        .client-tag { background: #e2e8f0; color: #475569; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 500; }
-        .cta-button { display: block; width: 100%; text-align: center; background: var(--accent); color: white; text-decoration: none; padding: 14px; border-radius: 6px; font-weight: 600; margin: 24px 0; transition: background 0.2s; }
-        .cta-button:hover { background: #1d4ed8; }
-        .contact { background: var(--primary); color: white; padding: 24px; border-radius: 8px; text-align: center; }
-        .contact a { color: #93c5fd; text-decoration: none; }
-        .footer { text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 40px; padding-bottom: 24px; }
+        :root {
+            --primary: #0f172a;       /* Deep Navy */
+            --primary-light: #1e293b; /* Lighter Navy */
+            --accent: #2563eb;        /* Hamilton Blue */
+            --accent-hover: #1d4ed8;
+            --text: #334155;
+            --text-light: #64748b;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+        
+        /* Layout */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        section { padding: 64px 0; }
+        .bg-alt { background: var(--bg-alt); }
+
+        /* Header */
+        header { background: var(--primary); color: white; padding: 20px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px; }
+        .logo span { color: #60a5fa; }
+        .header-cta { background: var(--accent); color: white; padding: 8px 20px; border-radius: 6px; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: background 0.2s; }
+        .header-cta:hover { background: var(--accent-hover); }
+
+        /* Hero */
+        .hero { text-align: center; padding: 80px 0 60px; }
+        .hero h1 { font-size: 2.5rem; font-weight: 700; color: var(--primary); line-height: 1.2; margin-bottom: 20px; letter-spacing: -1px; }
+        .hero p { font-size: 1.15rem; color: var(--text-light); max-width: 700px; margin: 0 auto 32px; }
+        .btn-primary { display: inline-block; background: var(--accent); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+        /* Video Embed */
+        .video-wrapper { position: relative; padding-bottom: 56.25%; /* 16:9 */ height: 0; overflow: hidden; max-width: 900px; margin: 40px auto 0; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); border: 1px solid var(--border); }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        /* Sections */
+        .section-title { font-size: 1.75rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; text-align: center; }
+        .section-subtitle { text-align: center; color: var(--text-light); max-width: 600px; margin: 0 auto 40px; font-size: 1.05rem; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } .hero h1 { font-size: 2rem; } }
+
+        .card { background: white; padding: 32px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .card h3 { color: var(--primary); font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .card h3::before { content: ''; display: block; width: 4px; height: 20px; background: var(--accent); border-radius: 2px; }
+        .card p, .card li { color: var(--text); font-size: 0.95rem; }
+        .card ul { padding-left: 20px; margin-top: 12px; }
+        .card li { margin-bottom: 8px; }
+
+        /* Client Logos */
+        .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px; align-items: center; justify-items: center; margin-top: 32px; }
+        .client-badge { background: white; border: 1px solid var(--border); padding: 16px 24px; border-radius: 8px; font-weight: 600; color: var(--text-light); font-size: 0.9rem; text-align: center; width: 100%; transition: all 0.2s; }
+        .client-badge:hover { border-color: var(--accent); color: var(--accent); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+
+        /* Form Embed */
+        .form-container { background: white; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); }
+        .form-container iframe { width: 100%; height: 800px; border: none; }
+
+        /* Footer */
+        footer { background: var(--primary); color: #94a3b8; padding: 48px 0; text-align: center; font-size: 0.9rem; }
+        footer a { color: #60a5fa; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        .footer-contact { margin-bottom: 24px; color: white; }
+        .footer-contact strong { color: white; font-size: 1.1rem; display: block; margin-bottom: 8px; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>HAMILTON PRIME INTERNATIONAL</h1>
-            <p>Predict the impact. Model the outcome. Trust the numbers.</p>
-        </div>
 
-        <div class="section">
-            <h2>The Challenge</h2>
-            <p>Managing complex contract portfolios, lease modifications, and stricter SGX/ACRA reporting mandates using manual spreadsheets exposes companies to material audit adjustments, reconciliation delays, and compliance risks.</p>
+    <header>
+        <div class="container header-inner">
+            <div class="logo">HAMILTON <span>PRIME</span></div>
+            <a href="#contact" class="header-cta">Request a Briefing</a>
         </div>
+    </header>
 
-        <div class="highlight-box">
-            <h3>Our Solution: Hamilton CEM / Hamilton(π)</h3>
-            <p>A real-time predictive accounting sub-ledger that models contract economics from "Genesis" to the general ledger. Available as a zero-hardware SAP S/4HANA-native add-on, or a standalone web platform for non-SAP environments.</p>
-        </div>
-
-        <div class="section">
-            <h2>Proven Track Record</h2>
-            <p>Founded in 2019, we are an agile, international RegTech firm with <strong>more than 200 successful implementations</strong> across Indonesia, Malaysia, and the US.</p>
-            <div class="clients">
-                <span class="client-tag">Telkomsel</span>
-                <span class="client-tag">Mitratel</span>
-                <span class="client-tag">MAP</span>
-                <span class="client-tag">POS Malaysia</span>
-                <span class="client-tag">Fore Coffee</span>
-                <span class="client-tag">Petrosea</span>
+    <section class="hero">
+        <div class="container">
+            <h1>Predict the Impact.<br>Model the Outcome.<br>Trust the Numbers.</h1>
+            <p>Hamilton CEM is a predictive accounting sub-ledger that models how contract events affect your financials before they reach the general ledger. Built for SAP and non-SAP environments.</p>
+            <a href="#video" class="btn-primary">Watch the Event-to-Ledger Demo</a>
+            
+            <div class="video-wrapper" id="video">
+                <!-- Embedded YouTube Playlist -->
+                <iframe src="https://www.youtube.com/embed/videoseries?list=PLI-6Keu4gVik" title="Hamilton CEM Event-to-Ledger Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
+    </section>
 
-        <div class="section">
-            <h2>Low-Friction Engagement</h2>
-            <p>We propose a <strong>4 to 6-week Proof of Concept (PoC)</strong>. We model 5–10 of your actual contracts to demonstrate real-time P&L impact and automated audit trails before you commit to a full rollout.</p>
+    <section class="bg-alt">
+        <div class="container">
+            <h2 class="section-title">The Challenge vs. The Solution</h2>
+            <p class="section-subtitle">Modern finance teams face acute blind spots when managing complex contract portfolios manually.</p>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h3>The Risk of Manual Tracking</h3>
+                    <ul>
+                        <li><strong>Audit Friction:</strong> Material adjustments and reconciliation delays at month-end close.</li>
+                        <li><strong>Revenue Leakage:</strong> Systematic billing inaccuracies from complex, multi-layered contracts.</li>
+                        <li><strong>Regulatory Risk:</strong> Inability to rapidly adapt to stricter SFRS(I) 15, 16, 17, and emerging S1/S2 mandates.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>The Hamilton CEM Advantage</h3>
+                    <ul>
+                        <li><strong>Predictive Engine:</strong> Projects future P&L and balance sheet positions by simulating the full contract lifecycle.</li>
+                        <li><strong>Use Case Chain:</strong> Automatically links downstream operational events directly to real-time P&L adjustments.</li>
+                        <li><strong>Non-Disruptive:</strong> Zero-hardware SAP S/4HANA-native add-on, or standalone web platform (Hamilton π).</li>
+                    </ul>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <a href="https://www.youtube.com/playlist?list=PLI-6Keu4gVik" class="cta-button" target="_blank">▶️ Watch the "Event-to-Ledger" Demo</a>
-
-        <div class="contact">
-            <h3 style="margin-top:0;">Let's Connect</h3>
-            <p><strong>Bambang Hadipraptomo</strong><br>
-            📱 <a href="https://wa.me/6587768845">+65-8776-8845</a><br>
-            ✉️ <a href="mailto:bhadipraptomo@hamiltonpi.co.id">bhadipraptomo@hamiltonpi.co.id</a></p>
+    <section>
+        <div class="container">
+            <h2 class="section-title">Trusted by Leading Enterprises</h2>
+            <p class="section-subtitle">Over 200 successful implementations across Indonesia, Malaysia, and the US, including recent Singapore beachhead deployments for Fore Coffee and United Tractors.</p>
+            
+            <div class="logo-grid">
+                <!-- Replace these text badges with <img src="logo.png"> tags when you have the assets -->
+                <div class="client-badge">Telkomsel</div>
+                <div class="client-badge">Mitratel</div>
+                <div class="client-badge">MAP</div>
+                <div class="client-badge">POS Malaysia</div>
+                <div class="client-badge">Fore Coffee</div>
+                <div class="client-badge">United Tractors</div>
+                <div class="client-badge">Petrosea</div>
+                <div class="client-badge">Maxis</div>
+            </div>
         </div>
+    </section>
 
-        <div class="footer">
-            &copy; 2026 Hamilton Prime International. All rights reserved.<br>
-            Menara Prima Lvl 24-A, Jakarta Selatan, Indonesia.
+    <section class="bg-alt" id="contact">
+        <div class="container">
+            <h2 class="section-title">Request a Briefing & PoC Details</h2>
+            <p class="section-subtitle">Fill out the form below to receive our 1-pager and schedule a 15-minute introductory call with our team.</p>
+            
+            <div class="form-container">
+                <!-- Google Form Embed -->
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf.../viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">Loading form…</iframe>
+                <!-- NOTE: Replace the src above with the FULL embed URL from your Google Form. 
+                     To get it: Open your form -> Click 'Send' -> Click '<>' (Embed) -> Copy the URL inside src="" -->
+            </div>
         </div>
-    </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-contact">
+                <strong>Bambang Hadipraptomo</strong>
+                Leading Commercial Expansion, Singapore<br>
+                📱 <a href="https://wa.me/6587768845">+65-8776-8845</a> &nbsp;|&nbsp; 
+                ✉️ <a href="mailto:bhadipraptomo@hamiltonpi.co.id">bhadipraptomo@hamiltonpi.co.id</a>
+            </div>
+            <p>&copy; 2026 Hamilton Prime International. All rights reserved.<br>
+            Menara Prima Lvl 24-A, Jakarta Selatan, Indonesia.</p>
+        </div>
+    </footer>
+
 </body>
 </html>
