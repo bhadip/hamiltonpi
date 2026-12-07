@@ -1,19 +1,20 @@
 #!/bin/bash
 echo "🚀 Starting deployment to GitHub Pages..."
 
-# 1. Pull latest changes from remote to prevent rejection
-git pull origin main --rebase
-
-# 2. Remove any accidental backup files
-rm -f index.1.html index.bak.html
-
-# 3. Stage all changes
+# 1. Stage FIRST so the working tree is clean before any rebase
 git add .
 
-# 4. Commit with timestamp
-git commit -m "chore: update landing page content $(date '+%Y-%m-%d %H:%M:%S')"
+# 2. Commit only if there are actually staged changes
+if ! git diff --cached --quiet; then
+    git commit -m "chore: update landing page content $(date '+%Y-%m-%d %H:%M:%S')"
+else
+    echo "ℹ️  No local changes to commit."
+fi
 
-# 5. Push to remote
+# 3. Now safe to pull --rebase (tree is clean)
+git pull --rebase origin main
+
+# 4. Push
 git push origin main
 
-echo "✅ Deployment successful! Check https://hamiltonpi.prasanti.com"
+echo "✅ Deployment complete! Check https://hamiltonpi.prasanti.com"
