@@ -12,26 +12,31 @@
         :root {
             --primary: #0f172a; --primary-light: #1e293b; --accent: #2563eb;
             --accent-hover: #1d4ed8; --text: #334155; --text-light: #64748b;
-            --bg: #ffffff; --bg-alt: #f8fafc; --border: #e2e8f0;
+            --bg: #ffffff; --bg-alt: #f8fafc; --border: #e2e8f0; --peach: #FCE4D6;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
         .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
         section { padding: 64px 0; }
         .bg-alt { background: var(--bg-alt); }
-        header { background: var(--primary); color: white; padding: 20px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+
+        /* WHITE HEADER */
+        header { background: #ffffff; color: var(--primary); padding: 18px 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
         .header-inner { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px; }
-        .logo span { color: #60a5fa; }
-        .header-cta { background: var(--accent); color: white; padding: 8px 20px; border-radius: 6px; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: background 0.2s; }
+        .logo { display: flex; align-items: center; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px; color: var(--primary); }
+        .logo .accent { color: var(--accent); }
+        .logo-img { height: 34px; width: auto; display: block; }
+        .header-cta { background: var(--accent); color: white; padding: 9px 22px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.2s; }
         .header-cta:hover { background: var(--accent-hover); }
+
         .hero { text-align: center; padding: 80px 0 60px; }
         .hero h1 { font-size: 2.5rem; font-weight: 700; color: var(--primary); line-height: 1.2; margin-bottom: 20px; letter-spacing: -1px; }
         .hero p { font-size: 1.15rem; color: var(--text-light); max-width: 700px; margin: 0 auto 32px; }
-        .btn-primary { display: inline-block; background: var(--accent); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); }
+        .btn-primary { display: inline-block; background: var(--accent); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(37,99,235,0.2); }
         .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
         .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 900px; margin: 40px auto 0; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04); border: 1px solid var(--border); }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
         .section-title { font-size: 1.75rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; text-align: center; }
         .section-subtitle { text-align: center; color: var(--text-light); max-width: 600px; margin: 0 auto 40px; font-size: 1.05rem; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
@@ -42,53 +47,34 @@
         .card p, .card li { color: var(--text); font-size: 0.95rem; }
         .card ul { padding-left: 20px; margin-top: 12px; }
         .card li { margin-bottom: 8px; }
-        
-        /* --- MARQUEE STYLES --- */
-        .marquee-container {
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-            width: 100%;
-            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        }
-        .marquee-content {
-            display: inline-flex;
-            animation: scroll 40s linear infinite;
-        }
-        .marquee-content:hover {
-            animation-play-state: paused;
-        }
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .client-badge {
-            flex-shrink: 0;
-            margin: 0 15px;
-            background: white; border: 1px solid var(--border); padding: 20px; border-radius: 10px; 
-            font-weight: 600; color: var(--text-light); font-size: 0.9rem; text-align: center; 
-            display: flex; align-items: center; justify-content: center; min-height: 76px; min-width: 140px;
-            transition: all 0.2s;
-        }
-        .client-badge:hover { border-color: var(--accent); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-        .client-badge img { max-height: 40px; max-width: 120px; width: auto; object-fit: contain; filter: grayscale(100%); opacity: 0.75; transition: all 0.2s; }
-        .client-badge:hover img { filter: grayscale(0%); opacity: 1; }
-        /* --- END MARQUEE STYLES --- */
+
+        /* INFINITE MARQUEE - full colour, 80s */
+        .marquee-container { overflow: hidden; white-space: nowrap; position: relative; width: 100%; mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+        .marquee-content { display: inline-flex; animation: scroll 80s linear infinite; }
+        .marquee-content:hover { animation-play-state: paused; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .client-badge { flex-shrink: 0; margin: 0 14px; background: white; border: 1px solid var(--border); padding: 18px 22px; border-radius: 10px; font-weight: 600; color: var(--text-light); font-size: 0.9rem; text-align: center; display: flex; align-items: center; justify-content: center; min-height: 76px; min-width: 150px; transition: all 0.2s; }
+        .client-badge:hover { border-color: var(--accent); box-shadow: 0 4px 8px -2px rgba(0,0,0,0.08); }
+        .client-badge img { max-height: 42px; max-width: 130px; width: auto; object-fit: contain; }
 
         .form-container { background: white; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); padding: 24px; }
         .form-container iframe { width: 100% !important; max-width: 100%; border: none; }
-        footer { background: var(--primary); color: #94a3b8; padding: 48px 0; text-align: center; font-size: 0.9rem; }
-        footer a { color: #60a5fa; text-decoration: none; }
+
+        /* PEACH FOOTER */
+        footer { background: var(--peach); color: var(--primary); padding: 48px 0; text-align: center; font-size: 0.9rem; }
+        footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
         footer a:hover { text-decoration: underline; }
-        .footer-contact { margin-bottom: 24px; color: white; }
-        .footer-contact strong { color: white; font-size: 1.1rem; display: block; margin-bottom: 8px; }
+        .footer-contact { margin-bottom: 24px; }
+        .footer-contact strong { color: var(--primary); font-size: 1.1rem; display: block; margin-bottom: 8px; }
     </style>
 </head>
 <body>
     <header>
         <div class="container header-inner">
-            <div class="logo">HAMILTON <span>PRIME</span></div>
+            <div class="logo">
+                <img src="logos/hamilton.png" alt="Hamilton Prime" class="logo-img" onerror="this.style.display='none';document.getElementById('logo-text').style.display='inline';">
+                <span id="logo-text" style="display:none;">HAMILTON <span class="accent">PRIME</span></span>
+            </div>
             <a href="#contact" class="header-cta">Request a Briefing</a>
         </div>
     </header>
@@ -133,148 +119,48 @@
         <div class="container">
             <h2 class="section-title">Trusted by Leading Enterprises</h2>
             <p class="section-subtitle">Over 200 successful implementations across Indonesia, Malaysia, and the US, including recent Singapore beachhead deployments for Fore Coffee and United Tractors.</p>
-            
-            <!-- INFINITE SCROLLING MARQUEE -->
             <div class="marquee-container">
                 <div class="marquee-content">
-                    <!-- SET 1: Original Logos -->
-<div class="client-badge"><img src="logos/logo_0.png" alt="Client 0" onerror="this.style.display='none';this.parentNode.textContent='Client 0';"></div>
-<div class="client-badge"><img src="logos/logo_1.png" alt="Client 1" onerror="this.style.display='none';this.parentNode.textContent='Client 1';"></div>
-<div class="client-badge"><img src="logos/logo_2.webp" alt="Client 2" onerror="this.style.display='none';this.parentNode.textContent='Client 2';"></div>
-<div class="client-badge"><img src="logos/logo_3.webp" alt="Client 3" onerror="this.style.display='none';this.parentNode.textContent='Client 3';"></div>
-<div class="client-badge"><img src="logos/logo_4.webp" alt="Client 4" onerror="this.style.display='none';this.parentNode.textContent='Client 4';"></div>
-<div class="client-badge"><img src="logos/logo_5.png" alt="Client 5" onerror="this.style.display='none';this.parentNode.textContent='Client 5';"></div>
-<div class="client-badge"><img src="logos/logo_6.webp" alt="Client 6" onerror="this.style.display='none';this.parentNode.textContent='Client 6';"></div>
-<div class="client-badge"><img src="logos/logo_7.png" alt="Client 7" onerror="this.style.display='none';this.parentNode.textContent='Client 7';"></div>
-<div class="client-badge"><img src="logos/logo_8.svg" alt="Client 8" onerror="this.style.display='none';this.parentNode.textContent='Client 8';"></div>
-<div class="client-badge"><img src="logos/logo_9.png" alt="Client 9" onerror="this.style.display='none';this.parentNode.textContent='Client 9';"></div>
-<div class="client-badge"><img src="logos/logo_10.png" alt="Client 10" onerror="this.style.display='none';this.parentNode.textContent='Client 10';"></div>
-<div class="client-badge"><img src="logos/logo_11.png" alt="Client 11" onerror="this.style.display='none';this.parentNode.textContent='Client 11';"></div>
-<div class="client-badge"><img src="logos/logo_12.png" alt="Client 12" onerror="this.style.display='none';this.parentNode.textContent='Client 12';"></div>
-<div class="client-badge"><img src="logos/logo_13.svg" alt="Client 13" onerror="this.style.display='none';this.parentNode.textContent='Client 13';"></div>
-<div class="client-badge"><img src="logos/logo_14.png" alt="Client 14" onerror="this.style.display='none';this.parentNode.textContent='Client 14';"></div>
-<div class="client-badge"><img src="logos/logo_15.png" alt="Client 15" onerror="this.style.display='none';this.parentNode.textContent='Client 15';"></div>
-<div class="client-badge"><img src="logos/logo_16.png" alt="Client 16" onerror="this.style.display='none';this.parentNode.textContent='Client 16';"></div>
-<div class="client-badge"><img src="logos/logo_17.png" alt="Client 17" onerror="this.style.display='none';this.parentNode.textContent='Client 17';"></div>
-<div class="client-badge"><img src="logos/logo_18.webp" alt="Client 18" onerror="this.style.display='none';this.parentNode.textContent='Client 18';"></div>
-<div class="client-badge"><img src="logos/logo_19.png" alt="Client 19" onerror="this.style.display='none';this.parentNode.textContent='Client 19';"></div>
-<div class="client-badge"><img src="logos/logo_20.png" alt="Client 20" onerror="this.style.display='none';this.parentNode.textContent='Client 20';"></div>
-<div class="client-badge"><img src="logos/logo_21.png" alt="Client 21" onerror="this.style.display='none';this.parentNode.textContent='Client 21';"></div>
-<div class="client-badge"><img src="logos/logo_22.png" alt="Client 22" onerror="this.style.display='none';this.parentNode.textContent='Client 22';"></div>
-<div class="client-badge"><img src="logos/logo_23.png" alt="Client 23" onerror="this.style.display='none';this.parentNode.textContent='Client 23';"></div>
-<div class="client-badge"><img src="logos/logo_24.png" alt="Client 24" onerror="this.style.display='none';this.parentNode.textContent='Client 24';"></div>
-<div class="client-badge"><img src="logos/logo_25.png" alt="Client 25" onerror="this.style.display='none';this.parentNode.textContent='Client 25';"></div>
-<div class="client-badge"><img src="logos/logo_26.png" alt="Client 26" onerror="this.style.display='none';this.parentNode.textContent='Client 26';"></div>
-<div class="client-badge"><img src="logos/logo_27.png" alt="Client 27" onerror="this.style.display='none';this.parentNode.textContent='Client 27';"></div>
-<div class="client-badge"><img src="logos/logo_28.png" alt="Client 28" onerror="this.style.display='none';this.parentNode.textContent='Client 28';"></div>
-<div class="client-badge"><img src="logos/logo_29.png" alt="Client 29" onerror="this.style.display='none';this.parentNode.textContent='Client 29';"></div>
-<div class="client-badge"><img src="logos/logo_30.png" alt="Client 30" onerror="this.style.display='none';this.parentNode.textContent='Client 30';"></div>
-<div class="client-badge"><img src="logos/logo_31.png" alt="Client 31" onerror="this.style.display='none';this.parentNode.textContent='Client 31';"></div>
-<div class="client-badge"><img src="logos/logo_32.png" alt="Client 32" onerror="this.style.display='none';this.parentNode.textContent='Client 32';"></div>
-<div class="client-badge"><img src="logos/logo_33.png" alt="Client 33" onerror="this.style.display='none';this.parentNode.textContent='Client 33';"></div>
-<div class="client-badge"><img src="logos/logo_34.png" alt="Client 34" onerror="this.style.display='none';this.parentNode.textContent='Client 34';"></div>
-<div class="client-badge"><img src="logos/logo_35.png" alt="Client 35" onerror="this.style.display='none';this.parentNode.textContent='Client 35';"></div>
-<div class="client-badge"><img src="logos/logo_36.png" alt="Client 36" onerror="this.style.display='none';this.parentNode.textContent='Client 36';"></div>
-<div class="client-badge"><img src="logos/logo_37.png" alt="Client 37" onerror="this.style.display='none';this.parentNode.textContent='Client 37';"></div>
-<div class="client-badge"><img src="logos/logo_38.png" alt="Client 38" onerror="this.style.display='none';this.parentNode.textContent='Client 38';"></div>
-<div class="client-badge"><img src="logos/logo_39.png" alt="Client 39" onerror="this.style.display='none';this.parentNode.textContent='Client 39';"></div>
-<div class="client-badge"><img src="logos/logo_40.png" alt="Client 40" onerror="this.style.display='none';this.parentNode.textContent='Client 40';"></div>
-<div class="client-badge"><img src="logos/logo_41.png" alt="Client 41" onerror="this.style.display='none';this.parentNode.textContent='Client 41';"></div>
-<div class="client-badge"><img src="logos/logo_42.png" alt="Client 42" onerror="this.style.display='none';this.parentNode.textContent='Client 42';"></div>
-<div class="client-badge"><img src="logos/logo_43.png" alt="Client 43" onerror="this.style.display='none';this.parentNode.textContent='Client 43';"></div>
-<div class="client-badge"><img src="logos/logo_44.png" alt="Client 44" onerror="this.style.display='none';this.parentNode.textContent='Client 44';"></div>
-<div class="client-badge"><img src="logos/logo_45.png" alt="Client 45" onerror="this.style.display='none';this.parentNode.textContent='Client 45';"></div>
-<div class="client-badge"><img src="logos/logo_46.png" alt="Client 46" onerror="this.style.display='none';this.parentNode.textContent='Client 46';"></div>
-<div class="client-badge"><img src="logos/logo_47.png" alt="Client 47" onerror="this.style.display='none';this.parentNode.textContent='Client 47';"></div>
-<div class="client-badge"><img src="logos/logo_48.webp" alt="Client 48" onerror="this.style.display='none';this.parentNode.textContent='Client 48';"></div>
-<div class="client-badge"><img src="logos/logo_49.png" alt="Client 49" onerror="this.style.display='none';this.parentNode.textContent='Client 49';"></div>
-<div class="client-badge"><img src="logos/logo_50.png" alt="Client 50" onerror="this.style.display='none';this.parentNode.textContent='Client 50';"></div>
-<div class="client-badge"><img src="logos/logo_51.jpg" alt="Client 51" onerror="this.style.display='none';this.parentNode.textContent='Client 51';"></div>
-<div class="client-badge"><img src="logos/logo_52.png" alt="Client 52" onerror="this.style.display='none';this.parentNode.textContent='Client 52';"></div>
-<div class="client-badge"><img src="logos/logo_53.png" alt="Client 53" onerror="this.style.display='none';this.parentNode.textContent='Client 53';"></div>
-<div class="client-badge"><img src="logos/logo_54.png" alt="Client 54" onerror="this.style.display='none';this.parentNode.textContent='Client 54';"></div>
-<div class="client-badge"><img src="logos/logo_55.png" alt="Client 55" onerror="this.style.display='none';this.parentNode.textContent='Client 55';"></div>
-<div class="client-badge"><img src="logos/logo_56.png" alt="Client 56" onerror="this.style.display='none';this.parentNode.textContent='Client 56';"></div>
-<div class="client-badge"><img src="logos/logo_58.png" alt="Client 58" onerror="this.style.display='none';this.parentNode.textContent='Client 58';"></div>
-<div class="client-badge"><img src="logos/logo_59.png" alt="Client 59" onerror="this.style.display='none';this.parentNode.textContent='Client 59';"></div>
-<div class="client-badge"><img src="logos/logo_60.png" alt="Client 60" onerror="this.style.display='none';this.parentNode.textContent='Client 60';"></div>
-<div class="client-badge"><img src="logos/logo_61.png" alt="Client 61" onerror="this.style.display='none';this.parentNode.textContent='Client 61';"></div>
-<div class="client-badge"><img src="logos/logo_62.png" alt="Client 62" onerror="this.style.display='none';this.parentNode.textContent='Client 62';"></div>
-<div class="client-badge"><img src="logos/logo_63.png" alt="Client 63" onerror="this.style.display='none';this.parentNode.textContent='Client 63';"></div>
-<div class="client-badge"><img src="logos/logo_64.png" alt="Client 64" onerror="this.style.display='none';this.parentNode.textContent='Client 64';"></div>
-<div class="client-badge"><img src="logos/logo_65.svg" alt="Client 65" onerror="this.style.display='none';this.parentNode.textContent='Client 65';"></div>
-
-                    <!-- SET 2: Exact Duplicate for Seamless Looping -->
-<div class="client-badge"><img src="logos/logo_0.png" alt="Client 0" onerror="this.style.display='none';this.parentNode.textContent='Client 0';"></div>
-<div class="client-badge"><img src="logos/logo_1.png" alt="Client 1" onerror="this.style.display='none';this.parentNode.textContent='Client 1';"></div>
-<div class="client-badge"><img src="logos/logo_2.webp" alt="Client 2" onerror="this.style.display='none';this.parentNode.textContent='Client 2';"></div>
-<div class="client-badge"><img src="logos/logo_3.webp" alt="Client 3" onerror="this.style.display='none';this.parentNode.textContent='Client 3';"></div>
-<div class="client-badge"><img src="logos/logo_4.webp" alt="Client 4" onerror="this.style.display='none';this.parentNode.textContent='Client 4';"></div>
-<div class="client-badge"><img src="logos/logo_5.png" alt="Client 5" onerror="this.style.display='none';this.parentNode.textContent='Client 5';"></div>
-<div class="client-badge"><img src="logos/logo_6.webp" alt="Client 6" onerror="this.style.display='none';this.parentNode.textContent='Client 6';"></div>
-<div class="client-badge"><img src="logos/logo_7.png" alt="Client 7" onerror="this.style.display='none';this.parentNode.textContent='Client 7';"></div>
-<div class="client-badge"><img src="logos/logo_8.svg" alt="Client 8" onerror="this.style.display='none';this.parentNode.textContent='Client 8';"></div>
-<div class="client-badge"><img src="logos/logo_9.png" alt="Client 9" onerror="this.style.display='none';this.parentNode.textContent='Client 9';"></div>
-<div class="client-badge"><img src="logos/logo_10.png" alt="Client 10" onerror="this.style.display='none';this.parentNode.textContent='Client 10';"></div>
-<div class="client-badge"><img src="logos/logo_11.png" alt="Client 11" onerror="this.style.display='none';this.parentNode.textContent='Client 11';"></div>
-<div class="client-badge"><img src="logos/logo_12.png" alt="Client 12" onerror="this.style.display='none';this.parentNode.textContent='Client 12';"></div>
-<div class="client-badge"><img src="logos/logo_13.svg" alt="Client 13" onerror="this.style.display='none';this.parentNode.textContent='Client 13';"></div>
-<div class="client-badge"><img src="logos/logo_14.png" alt="Client 14" onerror="this.style.display='none';this.parentNode.textContent='Client 14';"></div>
-<div class="client-badge"><img src="logos/logo_15.png" alt="Client 15" onerror="this.style.display='none';this.parentNode.textContent='Client 15';"></div>
-<div class="client-badge"><img src="logos/logo_16.png" alt="Client 16" onerror="this.style.display='none';this.parentNode.textContent='Client 16';"></div>
-<div class="client-badge"><img src="logos/logo_17.png" alt="Client 17" onerror="this.style.display='none';this.parentNode.textContent='Client 17';"></div>
-<div class="client-badge"><img src="logos/logo_18.webp" alt="Client 18" onerror="this.style.display='none';this.parentNode.textContent='Client 18';"></div>
-<div class="client-badge"><img src="logos/logo_19.png" alt="Client 19" onerror="this.style.display='none';this.parentNode.textContent='Client 19';"></div>
-<div class="client-badge"><img src="logos/logo_20.png" alt="Client 20" onerror="this.style.display='none';this.parentNode.textContent='Client 20';"></div>
-<div class="client-badge"><img src="logos/logo_21.png" alt="Client 21" onerror="this.style.display='none';this.parentNode.textContent='Client 21';"></div>
-<div class="client-badge"><img src="logos/logo_22.png" alt="Client 22" onerror="this.style.display='none';this.parentNode.textContent='Client 22';"></div>
-<div class="client-badge"><img src="logos/logo_23.png" alt="Client 23" onerror="this.style.display='none';this.parentNode.textContent='Client 23';"></div>
-<div class="client-badge"><img src="logos/logo_24.png" alt="Client 24" onerror="this.style.display='none';this.parentNode.textContent='Client 24';"></div>
-<div class="client-badge"><img src="logos/logo_25.png" alt="Client 25" onerror="this.style.display='none';this.parentNode.textContent='Client 25';"></div>
-<div class="client-badge"><img src="logos/logo_26.png" alt="Client 26" onerror="this.style.display='none';this.parentNode.textContent='Client 26';"></div>
-<div class="client-badge"><img src="logos/logo_27.png" alt="Client 27" onerror="this.style.display='none';this.parentNode.textContent='Client 27';"></div>
-<div class="client-badge"><img src="logos/logo_28.png" alt="Client 28" onerror="this.style.display='none';this.parentNode.textContent='Client 28';"></div>
-<div class="client-badge"><img src="logos/logo_29.png" alt="Client 29" onerror="this.style.display='none';this.parentNode.textContent='Client 29';"></div>
-<div class="client-badge"><img src="logos/logo_30.png" alt="Client 30" onerror="this.style.display='none';this.parentNode.textContent='Client 30';"></div>
-<div class="client-badge"><img src="logos/logo_31.png" alt="Client 31" onerror="this.style.display='none';this.parentNode.textContent='Client 31';"></div>
-<div class="client-badge"><img src="logos/logo_32.png" alt="Client 32" onerror="this.style.display='none';this.parentNode.textContent='Client 32';"></div>
-<div class="client-badge"><img src="logos/logo_33.png" alt="Client 33" onerror="this.style.display='none';this.parentNode.textContent='Client 33';"></div>
-<div class="client-badge"><img src="logos/logo_34.png" alt="Client 34" onerror="this.style.display='none';this.parentNode.textContent='Client 34';"></div>
-<div class="client-badge"><img src="logos/logo_35.png" alt="Client 35" onerror="this.style.display='none';this.parentNode.textContent='Client 35';"></div>
-<div class="client-badge"><img src="logos/logo_36.png" alt="Client 36" onerror="this.style.display='none';this.parentNode.textContent='Client 36';"></div>
-<div class="client-badge"><img src="logos/logo_37.png" alt="Client 37" onerror="this.style.display='none';this.parentNode.textContent='Client 37';"></div>
-<div class="client-badge"><img src="logos/logo_38.png" alt="Client 38" onerror="this.style.display='none';this.parentNode.textContent='Client 38';"></div>
-<div class="client-badge"><img src="logos/logo_39.png" alt="Client 39" onerror="this.style.display='none';this.parentNode.textContent='Client 39';"></div>
-<div class="client-badge"><img src="logos/logo_40.png" alt="Client 40" onerror="this.style.display='none';this.parentNode.textContent='Client 40';"></div>
-<div class="client-badge"><img src="logos/logo_41.png" alt="Client 41" onerror="this.style.display='none';this.parentNode.textContent='Client 41';"></div>
-<div class="client-badge"><img src="logos/logo_42.png" alt="Client 42" onerror="this.style.display='none';this.parentNode.textContent='Client 42';"></div>
-<div class="client-badge"><img src="logos/logo_43.png" alt="Client 43" onerror="this.style.display='none';this.parentNode.textContent='Client 43';"></div>
-<div class="client-badge"><img src="logos/logo_44.png" alt="Client 44" onerror="this.style.display='none';this.parentNode.textContent='Client 44';"></div>
-<div class="client-badge"><img src="logos/logo_45.png" alt="Client 45" onerror="this.style.display='none';this.parentNode.textContent='Client 45';"></div>
-<div class="client-badge"><img src="logos/logo_46.png" alt="Client 46" onerror="this.style.display='none';this.parentNode.textContent='Client 46';"></div>
-<div class="client-badge"><img src="logos/logo_47.png" alt="Client 47" onerror="this.style.display='none';this.parentNode.textContent='Client 47';"></div>
-<div class="client-badge"><img src="logos/logo_48.webp" alt="Client 48" onerror="this.style.display='none';this.parentNode.textContent='Client 48';"></div>
-<div class="client-badge"><img src="logos/logo_49.png" alt="Client 49" onerror="this.style.display='none';this.parentNode.textContent='Client 49';"></div>
-<div class="client-badge"><img src="logos/logo_50.png" alt="Client 50" onerror="this.style.display='none';this.parentNode.textContent='Client 50';"></div>
-<div class="client-badge"><img src="logos/logo_51.jpg" alt="Client 51" onerror="this.style.display='none';this.parentNode.textContent='Client 51';"></div>
-<div class="client-badge"><img src="logos/logo_52.png" alt="Client 52" onerror="this.style.display='none';this.parentNode.textContent='Client 52';"></div>
-<div class="client-badge"><img src="logos/logo_53.png" alt="Client 53" onerror="this.style.display='none';this.parentNode.textContent='Client 53';"></div>
-<div class="client-badge"><img src="logos/logo_54.png" alt="Client 54" onerror="this.style.display='none';this.parentNode.textContent='Client 54';"></div>
-<div class="client-badge"><img src="logos/logo_55.png" alt="Client 55" onerror="this.style.display='none';this.parentNode.textContent='Client 55';"></div>
-<div class="client-badge"><img src="logos/logo_56.png" alt="Client 56" onerror="this.style.display='none';this.parentNode.textContent='Client 56';"></div>
-<div class="client-badge"><img src="logos/logo_58.png" alt="Client 58" onerror="this.style.display='none';this.parentNode.textContent='Client 58';"></div>
-<div class="client-badge"><img src="logos/logo_59.png" alt="Client 59" onerror="this.style.display='none';this.parentNode.textContent='Client 59';"></div>
-<div class="client-badge"><img src="logos/logo_60.png" alt="Client 60" onerror="this.style.display='none';this.parentNode.textContent='Client 60';"></div>
-<div class="client-badge"><img src="logos/logo_61.png" alt="Client 61" onerror="this.style.display='none';this.parentNode.textContent='Client 61';"></div>
-<div class="client-badge"><img src="logos/logo_62.png" alt="Client 62" onerror="this.style.display='none';this.parentNode.textContent='Client 62';"></div>
-<div class="client-badge"><img src="logos/logo_63.png" alt="Client 63" onerror="this.style.display='none';this.parentNode.textContent='Client 63';"></div>
-<div class="client-badge"><img src="logos/logo_64.png" alt="Client 64" onerror="this.style.display='none';this.parentNode.textContent='Client 64';"></div>
-<div class="client-badge"><img src="logos/logo_65.svg" alt="Client 65" onerror="this.style.display='none';this.parentNode.textContent='Client 65';"></div>
-
+                    <!-- SET 1 -->
+                    <div class="client-badge"><img src="logos/fore-coffee.png" alt="Fore Coffee" onerror="this.style.display='none';this.parentNode.textContent='Fore Coffee';"></div>
+                    <div class="client-badge"><img src="logos/united-tractors.webp" alt="United Tractors" onerror="this.style.display='none';this.parentNode.textContent='United Tractors';"></div>
+                    <div class="client-badge"><img src="logos/telkomsel.png" alt="Telkomsel" onerror="this.style.display='none';this.parentNode.textContent='Telkomsel';"></div>
+                    <div class="client-badge"><img src="logos/mitratel.png" alt="Mitratel" onerror="this.style.display='none';this.parentNode.textContent='Mitratel';"></div>
+                    <div class="client-badge"><img src="logos/map.svg" alt="MAP" onerror="this.style.display='none';this.parentNode.textContent='MAP';"></div>
+                    <div class="client-badge"><img src="logos/pos-malaysia.png" alt="POS Malaysia" onerror="this.style.display='none';this.parentNode.textContent='POS Malaysia';"></div>
+                    <div class="client-badge"><img src="logos/petrosea.png" alt="Petrosea" onerror="this.style.display='none';this.parentNode.textContent='Petrosea';"></div>
+                    <div class="client-badge"><img src="logos/maxis.png" alt="Maxis" onerror="this.style.display='none';this.parentNode.textContent='Maxis';"></div>
+                    <div class="client-badge"><img src="logos/bhinneka-life.png" alt="Bhinneka Life" onerror="this.style.display='none';this.parentNode.textContent='Bhinneka Life';"></div>
+                    <div class="client-badge"><img src="logos/heksa.png" alt="Heksa" onerror="this.style.display='none';this.parentNode.textContent='Heksa';"></div>
+                    <div class="client-badge"><img src="logos/waskita-karya.png" alt="Waskita Karya" onerror="this.style.display='none';this.parentNode.textContent='Waskita Karya';"></div>
+                    <div class="client-badge"><img src="logos/celcomdigi.png" alt="CelcomDigi" onerror="this.style.display='none';this.parentNode.textContent='CelcomDigi';"></div>
+                    <div class="client-badge"><img src="logos/protelindo.png" alt="Protelindo" onerror="this.style.display='none';this.parentNode.textContent='Protelindo';"></div>
+                    <div class="client-badge"><img src="logos/trakindo-cat.png" alt="Trakindo CAT" onerror="this.style.display='none';this.parentNode.textContent='Trakindo CAT';"></div>
+                    <div class="client-badge"><img src="logos/sports-station.png" alt="Sports Station" onerror="this.style.display='none';this.parentNode.textContent='Sports Station';"></div>
+                    <div class="client-badge"><img src="logos/pupuk-indonesia.png" alt="Pupuk Indonesia" onerror="this.style.display='none';this.parentNode.textContent='Pupuk Indonesia';"></div>
+                    <div class="client-badge"><img src="logos/plastipak.png" alt="Plastipak" onerror="this.style.display='none';this.parentNode.textContent='Plastipak';"></div>
+                    <div class="client-badge"><img src="logos/kbl.png" alt="KBL" onerror="this.style.display='none';this.parentNode.textContent='KBL';"></div>
+                    <!-- SET 2 (duplicate for seamless loop) -->
+                    <div class="client-badge"><img src="logos/fore-coffee.png" alt="Fore Coffee" onerror="this.style.display='none';this.parentNode.textContent='Fore Coffee';"></div>
+                    <div class="client-badge"><img src="logos/united-tractors.webp" alt="United Tractors" onerror="this.style.display='none';this.parentNode.textContent='United Tractors';"></div>
+                    <div class="client-badge"><img src="logos/telkomsel.png" alt="Telkomsel" onerror="this.style.display='none';this.parentNode.textContent='Telkomsel';"></div>
+                    <div class="client-badge"><img src="logos/mitratel.png" alt="Mitratel" onerror="this.style.display='none';this.parentNode.textContent='Mitratel';"></div>
+                    <div class="client-badge"><img src="logos/map.svg" alt="MAP" onerror="this.style.display='none';this.parentNode.textContent='MAP';"></div>
+                    <div class="client-badge"><img src="logos/pos-malaysia.png" alt="POS Malaysia" onerror="this.style.display='none';this.parentNode.textContent='POS Malaysia';"></div>
+                    <div class="client-badge"><img src="logos/petrosea.png" alt="Petrosea" onerror="this.style.display='none';this.parentNode.textContent='Petrosea';"></div>
+                    <div class="client-badge"><img src="logos/maxis.png" alt="Maxis" onerror="this.style.display='none';this.parentNode.textContent='Maxis';"></div>
+                    <div class="client-badge"><img src="logos/bhinneka-life.png" alt="Bhinneka Life" onerror="this.style.display='none';this.parentNode.textContent='Bhinneka Life';"></div>
+                    <div class="client-badge"><img src="logos/heksa.png" alt="Heksa" onerror="this.style.display='none';this.parentNode.textContent='Heksa';"></div>
+                    <div class="client-badge"><img src="logos/waskita-karya.png" alt="Waskita Karya" onerror="this.style.display='none';this.parentNode.textContent='Waskita Karya';"></div>
+                    <div class="client-badge"><img src="logos/celcomdigi.png" alt="CelcomDigi" onerror="this.style.display='none';this.parentNode.textContent='CelcomDigi';"></div>
+                    <div class="client-badge"><img src="logos/protelindo.png" alt="Protelindo" onerror="this.style.display='none';this.parentNode.textContent='Protelindo';"></div>
+                    <div class="client-badge"><img src="logos/trakindo-cat.png" alt="Trakindo CAT" onerror="this.style.display='none';this.parentNode.textContent='Trakindo CAT';"></div>
+                    <div class="client-badge"><img src="logos/sports-station.png" alt="Sports Station" onerror="this.style.display='none';this.parentNode.textContent='Sports Station';"></div>
+                    <div class="client-badge"><img src="logos/pupuk-indonesia.png" alt="Pupuk Indonesia" onerror="this.style.display='none';this.parentNode.textContent='Pupuk Indonesia';"></div>
+                    <div class="client-badge"><img src="logos/plastipak.png" alt="Plastipak" onerror="this.style.display='none';this.parentNode.textContent='Plastipak';"></div>
+                    <div class="client-badge"><img src="logos/kbl.png" alt="KBL" onerror="this.style.display='none';this.parentNode.textContent='KBL';"></div>
                 </div>
             </div>
-            <!-- END MARQUEE -->
-
         </div>
     </section>
 
