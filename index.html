@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hamilton Prime International | Predictive Accounting</title>
-    <link rel="icon" type="image/png" href="https://home.hamiltonpi.co.id/favicon.ico"> <!-- Replace with your actual favicon URL if different -->
+    <link rel="icon" type="image/png" href="https://home.hamiltonpi.co.id/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0f172a;       /* Deep Navy */
-            --primary-light: #1e293b; /* Lighter Navy */
-            --accent: #2563eb;        /* Hamilton Blue */
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #2563eb;
             --accent-hover: #1d4ed8;
             --text: #334155;
             --text-light: #64748b;
@@ -23,12 +23,10 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
         
-        /* Layout */
         .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
         section { padding: 64px 0; }
         .bg-alt { background: var(--bg-alt); }
 
-        /* Header */
         header { background: var(--primary); color: white; padding: 20px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .header-inner { display: flex; justify-content: space-between; align-items: center; }
         .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px; }
@@ -36,18 +34,15 @@
         .header-cta { background: var(--accent); color: white; padding: 8px 20px; border-radius: 6px; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: background 0.2s; }
         .header-cta:hover { background: var(--accent-hover); }
 
-        /* Hero */
         .hero { text-align: center; padding: 80px 0 60px; }
         .hero h1 { font-size: 2.5rem; font-weight: 700; color: var(--primary); line-height: 1.2; margin-bottom: 20px; letter-spacing: -1px; }
         .hero p { font-size: 1.15rem; color: var(--text-light); max-width: 700px; margin: 0 auto 32px; }
         .btn-primary { display: inline-block; background: var(--accent); color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.2s; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); }
         .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
-        /* Video Embed */
-        .video-wrapper { position: relative; padding-bottom: 56.25%; /* 16:9 */ height: 0; overflow: hidden; max-width: 900px; margin: 40px auto 0; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); border: 1px solid var(--border); }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 900px; margin: 40px auto 0; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); border: 1px solid var(--border); }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
-        /* Sections */
         .section-title { font-size: 1.75rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; text-align: center; }
         .section-subtitle { text-align: center; color: var(--text-light); max-width: 600px; margin: 0 auto 40px; font-size: 1.05rem; }
         
@@ -61,16 +56,14 @@
         .card ul { padding-left: 20px; margin-top: 12px; }
         .card li { margin-bottom: 8px; }
 
-        /* Client Logos */
         .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px; align-items: center; justify-items: center; margin-top: 32px; }
         .client-badge { background: white; border: 1px solid var(--border); padding: 16px 24px; border-radius: 8px; font-weight: 600; color: var(--text-light); font-size: 0.9rem; text-align: center; width: 100%; transition: all 0.2s; }
         .client-badge:hover { border-color: var(--accent); color: var(--accent); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
 
-        /* Form Embed */
-        .form-container { background: white; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); }
-        .form-container iframe { width: 100%; height: 800px; border: none; }
+        .form-container { background: white; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); padding: 24px; }
+        /* Responsive iframe override */
+        .form-container iframe { width: 100% !important; max-width: 100%; border: none; }
 
-        /* Footer */
         footer { background: var(--primary); color: #94a3b8; padding: 48px 0; text-align: center; font-size: 0.9rem; }
         footer a { color: #60a5fa; text-decoration: none; }
         footer a:hover { text-decoration: underline; }
@@ -94,7 +87,6 @@
             <a href="#video" class="btn-primary">Watch the Event-to-Ledger Demo</a>
             
             <div class="video-wrapper" id="video">
-                <!-- Embedded YouTube Playlist -->
                 <iframe src="https://www.youtube.com/embed/videoseries?list=PLI-6Keu4gVik" title="Hamilton CEM Event-to-Ledger Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
@@ -132,7 +124,6 @@
             <p class="section-subtitle">Over 200 successful implementations across Indonesia, Malaysia, and the US, including recent Singapore beachhead deployments for Fore Coffee and United Tractors.</p>
             
             <div class="logo-grid">
-                <!-- Replace these text badges with <img src="logo.png"> tags when you have the assets -->
                 <div class="client-badge">Telkomsel</div>
                 <div class="client-badge">Mitratel</div>
                 <div class="client-badge">MAP</div>
@@ -151,10 +142,8 @@
             <p class="section-subtitle">Fill out the form below to receive our 1-pager and schedule a 15-minute introductory call with our team.</p>
             
             <div class="form-container">
-                <!-- Google Form Embed -->
-                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf.../viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0">Loading form…</iframe>
-                <!-- NOTE: Replace the src above with the FULL embed URL from your Google Form. 
-                     To get it: Open your form -> Click 'Send' -> Click '<>' (Embed) -> Copy the URL inside src="" -->
+                <!-- Your Exact Google Form Embed, made responsive -->
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdImT-jvYB3nNqkWQvO8DI4hSQBXAud0_dPbbYc5D8z9AeK8g/viewform?embedded=true" width="100%" height="1342" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
             </div>
         </div>
     </section>
